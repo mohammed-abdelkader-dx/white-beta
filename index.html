@@ -12665,7 +12665,7 @@ style="min-width:64px">H</b><span>تحريك</span></div><div style="display:fle
 gap:8px;"><b style="min-width:64px">R</b><span>ليزر</span></div></div>`;
   else
     body = `<h4>السبورة</h4><div style="font-size:13px;line-height:1.8">نسخة \
-v13.9. تجمع مميزات myViewBoard وOneNote وNotein التي تعمل داخل المتصفح بدون \
+v13.10. تجمع مميزات myViewBoard وOneNote وNotein التي تعمل داخل المتصفح بدون \
 إنترنت.<br>سبورة</div>`;
   body = body
     .replace(
@@ -14138,7 +14138,7 @@ d/dx عند نقطة|d/dx at a point|d/dx en un point|d/dx an einem Punkt|d/dx e
 إضافة صفحة جديدة|Add a new page|Ajouter une nouvelle page|Neue Seite hinzufügen|Añadir una página nueva|Aggiungi una nuova pagina
 عرض مصغرات الصفحات|Show page thumbnails|Afficher les miniatures des pages|Seitenminiaturen anzeigen|Ver las miniaturas de las páginas|Mostra le miniature delle pagine
 عرض السبورة بملء الشاشة|Present the board full screen|Présenter la planche en plein écran|Die Tafel im Vollbild zeigen|Presentar la pizarra a pantalla completa|Presenta la lavagna a schermo intero
-تحسينات الإصدار v13.9|Version v13.9 improvements|Améliorations de la version v13.9|Verbesserungen in Version v13.9|Mejoras de la versión v13.9|Migliorie della versione v13.9
+تحسينات الإصدار v13.10|Version v13.10 improvements|Améliorations de la version v13.10|Verbesserungen in Version v13.10|Mejoras de la versión v13.10|Migliorie della versione v13.10
 أقلام جديدة: النيون والطباشير واللامع. حبر المظلل أثقل ولونه الأزرق افتراضيًا، ويعود القلم أسود بعد كل تظليل. شريط ألوان طولي يسار الشاشة بمقبض لتحريكه. التحكم في تباعد سطور الورق المسطر وفي طول الجدول وعرضه. خانة الاستكشاف صارت تشمل كل الميزات|New pens: neon, chalk and glitter. The highlighter is heavier and blue by default, and the pen returns to black after each highlight. A full-height colour bar on the left with a drag handle. Control the line spacing of lined paper and the length and width of tables. Explore now covers every feature.|Nouveaux stylos : néon, craie et pailleté. Le surligneur est plus dense et bleu par défaut, et le stylo redevient noir après chaque surlignage. Une barre de couleurs verticale à gauche avec une poignée. Contrôle de l'interligne du papier ligné et des dimensions du tableau. L'exploration couvre désormais toutes les fonctions.|Neue Stifte: Neon, Kreide und Glitzer. Der Textmarker ist kräftiger und standardmäßig blau, danach kehrt der Stift zu Schwarz zurück. Eine vertikale Farbleiste links mit Griff. Zeilenabstand des linierten Papiers sowie Länge und Breite der Tabelle einstellbar. Entdecken umfasst jetzt alle Funktionen.|Nuevos bolígrafos: neón, tiza y brillante. El resaltador es más intenso y azul por defecto, y el bolígrafo vuelve a negro tras cada uso. Una barra de colores vertical a la izquierda con asa. Control del interlineado del papel rayado y del largo y ancho de la tabla. Explorar ahora incluye todas las funciones.|Nuove penne: neon, gesso e glitter. L'evidenziatore è più coprente e blu predefinito, e la penna torna nera dopo ogni uso. Una barra dei colori verticale a sinistra con maniglia. Controllo dell'interlinea della carta a righe e di lunghezza e larghezza della tabella. Esplora ora include tutte le funzioni.
 اضغط تشغيل مرة أخرى|Press play again|Appuyez a nouveau sur lecture|Erneut auf Abspielen drucken|Pulsa reproducir de nuevo|Premi di nuovo play
 خيارات الستارة|Curtain options|Options du rideau|Vorhang-Optionen|Opciones de la cortina|Opzioni della tenda
@@ -15619,7 +15619,7 @@ data-g="tbl">جدول القيم</button><button class="chip" data-g="pl">🧭 �
         .filter(Boolean)
         .map(Number)
         .filter((v) => !isNaN(v));
-    function draw() {
+    function _drawRaw() {
       const W = cv.width,
         H = cv.height,
         xl = num(q(".xl").value),
@@ -15812,6 +15812,11 @@ data-g="tbl">جدول القيم</button><button class="chip" data-g="pl">🧭 �
       g.lineWidth = 1;
       g.strokeRect(L, 6, pw, ph);
       q(".gan").innerHTML = AN.html;
+    }
+    function draw() {
+      var _p = angMode;
+      try { angMode = window.__graphAng || "rad"; } catch (e) {}
+      try { _drawRaw(); } finally { try { angMode = _p; } catch (e) {} }
     }
     function fnOf(s) {
       let ast;
@@ -24698,7 +24703,7 @@ const WN_VER = "11.63";
 const WN = [
   [
     "🎵",
-    "تحسينات الإصدار v13.9",
+    "تحسينات الإصدار v13.10",
     "أقلام جديدة: النيون والطباشير واللامع. حبر المظلل أثقل ولونه الأزرق \
 افتراضيًا، ويعود القلم أسود بعد كل تظليل. شريط ألوان طولي يسار الشاشة بمقبض \
 لتحريكه. التحكم في تباعد سطور الورق المسطر وفي طول الجدول وعرضه. خانة الاستكشاف \
@@ -38773,6 +38778,46 @@ window.__ensureLibs = function (ids) {
   if (document.readyState === "complete") after();
   else addEventListener("load", after);
   setTimeout(ready, 6000);          /* failsafe: never trap the user on the splash */
+})();
+</script>
+
+
+<script>
+/* v13.10: the graph draws trig in radians (with a راديان/درجات switch); the calculator keeps its own mode */
+(function () {
+  window.__graphAng = (function () { try { return localStorage.getItem("wb_graphang") || "rad"; } catch (e) { return "rad"; } })();
+  function label() { return window.__graphAng === "rad" ? "الزوايا: راديان" : "الزوايا: درجات"; }
+  function setMode() {
+    try { if (window.WBcalc && window.WBcalc.setAng) window.WBcalc.setAng(window.__graphAng); } catch (e) {}
+  }
+  function attach(w) {
+    if (!w || w.querySelector(".gaBtn")) return;
+    var d = w.querySelector('[data-g="draw"]');
+    if (!d || !d.parentElement) return;
+    setMode();
+    var b = document.createElement("button");
+    b.className = "chip gaBtn";
+    b.textContent = label();
+    b.title = "وحدة قياس الزوايا في الرسم البياني";
+    b.onclick = function () {
+      window.__graphAng = window.__graphAng === "rad" ? "deg" : "rad";
+      try { localStorage.setItem("wb_graphang", window.__graphAng); } catch (e) {}
+      b.textContent = label();
+      setMode();
+      var dd = w.querySelector('[data-g="draw"]');
+      if (dd) dd.click();
+    };
+    d.parentElement.appendChild(b);
+  }
+  function scan() {
+    var l = document.querySelectorAll(".graphw");
+    for (var i = 0; i < l.length; i++) attach(l[i]);
+    /* the calculator keeps its own degree default */
+    var f = document.querySelector(".fx");
+    if (f && !f.__degSet) { f.__degSet = 1; try { if (window.WBcalc && window.WBcalc.setAng) window.WBcalc.setAng("deg"); } catch (e) {} }
+  }
+  try { new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  window.addEventListener("load", scan);
 })();
 </script>
 
