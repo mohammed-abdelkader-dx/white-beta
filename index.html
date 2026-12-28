@@ -12665,7 +12665,7 @@ style="min-width:64px">H</b><span>تحريك</span></div><div style="display:fle
 gap:8px;"><b style="min-width:64px">R</b><span>ليزر</span></div></div>`;
   else
     body = `<h4>السبورة</h4><div style="font-size:13px;line-height:1.8">نسخة \
-v13.10. تجمع مميزات myViewBoard وOneNote وNotein التي تعمل داخل المتصفح بدون \
+v13.11. تجمع مميزات myViewBoard وOneNote وNotein التي تعمل داخل المتصفح بدون \
 إنترنت.<br>سبورة</div>`;
   body = body
     .replace(
@@ -14138,7 +14138,7 @@ d/dx عند نقطة|d/dx at a point|d/dx en un point|d/dx an einem Punkt|d/dx e
 إضافة صفحة جديدة|Add a new page|Ajouter une nouvelle page|Neue Seite hinzufügen|Añadir una página nueva|Aggiungi una nuova pagina
 عرض مصغرات الصفحات|Show page thumbnails|Afficher les miniatures des pages|Seitenminiaturen anzeigen|Ver las miniaturas de las páginas|Mostra le miniature delle pagine
 عرض السبورة بملء الشاشة|Present the board full screen|Présenter la planche en plein écran|Die Tafel im Vollbild zeigen|Presentar la pizarra a pantalla completa|Presenta la lavagna a schermo intero
-تحسينات الإصدار v13.10|Version v13.10 improvements|Améliorations de la version v13.10|Verbesserungen in Version v13.10|Mejoras de la versión v13.10|Migliorie della versione v13.10
+تحسينات الإصدار v13.11|Version v13.11 improvements|Améliorations de la version v13.11|Verbesserungen in Version v13.11|Mejoras de la versión v13.11|Migliorie della versione v13.11
 أقلام جديدة: النيون والطباشير واللامع. حبر المظلل أثقل ولونه الأزرق افتراضيًا، ويعود القلم أسود بعد كل تظليل. شريط ألوان طولي يسار الشاشة بمقبض لتحريكه. التحكم في تباعد سطور الورق المسطر وفي طول الجدول وعرضه. خانة الاستكشاف صارت تشمل كل الميزات|New pens: neon, chalk and glitter. The highlighter is heavier and blue by default, and the pen returns to black after each highlight. A full-height colour bar on the left with a drag handle. Control the line spacing of lined paper and the length and width of tables. Explore now covers every feature.|Nouveaux stylos : néon, craie et pailleté. Le surligneur est plus dense et bleu par défaut, et le stylo redevient noir après chaque surlignage. Une barre de couleurs verticale à gauche avec une poignée. Contrôle de l'interligne du papier ligné et des dimensions du tableau. L'exploration couvre désormais toutes les fonctions.|Neue Stifte: Neon, Kreide und Glitzer. Der Textmarker ist kräftiger und standardmäßig blau, danach kehrt der Stift zu Schwarz zurück. Eine vertikale Farbleiste links mit Griff. Zeilenabstand des linierten Papiers sowie Länge und Breite der Tabelle einstellbar. Entdecken umfasst jetzt alle Funktionen.|Nuevos bolígrafos: neón, tiza y brillante. El resaltador es más intenso y azul por defecto, y el bolígrafo vuelve a negro tras cada uso. Una barra de colores vertical a la izquierda con asa. Control del interlineado del papel rayado y del largo y ancho de la tabla. Explorar ahora incluye todas las funciones.|Nuove penne: neon, gesso e glitter. L'evidenziatore è più coprente e blu predefinito, e la penna torna nera dopo ogni uso. Una barra dei colori verticale a sinistra con maniglia. Controllo dell'interlinea della carta a righe e di lunghezza e larghezza della tabella. Esplora ora include tutte le funzioni.
 اضغط تشغيل مرة أخرى|Press play again|Appuyez a nouveau sur lecture|Erneut auf Abspielen drucken|Pulsa reproducir de nuevo|Premi di nuovo play
 خيارات الستارة|Curtain options|Options du rideau|Vorhang-Optionen|Opciones de la cortina|Opzioni della tenda
@@ -24703,7 +24703,7 @@ const WN_VER = "11.63";
 const WN = [
   [
     "🎵",
-    "تحسينات الإصدار v13.10",
+    "تحسينات الإصدار v13.11",
     "أقلام جديدة: النيون والطباشير واللامع. حبر المظلل أثقل ولونه الأزرق \
 افتراضيًا، ويعود القلم أسود بعد كل تظليل. شريط ألوان طولي يسار الشاشة بمقبض \
 لتحريكه. التحكم في تباعد سطور الورق المسطر وفي طول الجدول وعرضه. خانة الاستكشاف \
@@ -38912,10 +38912,10 @@ window.addEventListener("beforeunload", function () {
   var WA = "201008410590";
   /* v13.9: Google Form direct submit — fill these three values when the link arrives */
   var FORM = window.__SUGGEST_FORM || {
-    url: "",            /* https://docs.google.com/forms/d/e/<id>/formResponse */
-    name: "",           /* entry.xxxxxxxxx */
-    phone: "",          /* entry.xxxxxxxxx */
-    text: ""            /* entry.xxxxxxxxx */
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScC4wxY3EeIQt46NPWk_a-Xac34TVi25QFZYs8ngbXNgMMeCw/formResponse",
+    name: "entry.769772519",
+    phone: "entry.1447593773",
+    text: "entry.1734564769"
   };
   function cfg() { var w = window.__SUGGEST_FORM; return (w && w.url) ? w : FORM; }
   function hasForm() { var f = cfg(); return !!(f.url && f.name && f.phone && f.text); }
@@ -39002,7 +39002,7 @@ window.addEventListener("beforeunload", function () {
       fetch(f.url, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString()
       }).then(function () { send.disabled = false; success(true); })
         .catch(function () { send.disabled = false; failed(); });
